@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Osan x Totally Spies Limited Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --black: #000000;
+        --matte: #0a0a0a;
+        --soft-white: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.6);
+        --line: rgba(255, 255, 255, 0.08);
+        --glow: 0 0 40px rgba(255, 255, 255, 0.08);
+        --red: #8a1f2f;
+        --yellow: #b3882a;
+        --green: #1f6b4c;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--black);
+        color: var(--soft-white);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1200px, 90%);
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 24px 0;
+        transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+      }
+
+      .nav.scrolled {
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(12px);
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--soft-white);
+      }
+
+      .cta {
+        padding: 12px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: all 0.3s ease;
+      }
+
+      .cta:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        padding: 180px 0 120px;
+        background: radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 55%);
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(40px, 5vw, 72px);
+        letter-spacing: 1px;
+        text-align: center;
+      }
+
+      .hero p {
+        text-align: center;
+        font-size: 18px;
+        color: var(--muted);
+        margin-top: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .spy-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+        margin: 64px auto 48px;
+      }
+
+      .spy-card {
+        background: var(--matte);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 32px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        box-shadow: var(--glow);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .spy-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      .portrait {
+        width: 140px;
+        height: 180px;
+        border-radius: 80px 80px 60px 60px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
+        position: relative;
+        overflow: hidden;
+      }
+
+      .portrait::before {
+        content: "";
+        position: absolute;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.15);
+      }
+
+      .sunglasses {
+        position: absolute;
+        top: 66px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 36px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .lens {
+        flex: 1;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .bridge {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .spy-label {
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--muted);
+      }
+
+      .hero .primary-button {
+        display: inline-block;
+        margin: 0 auto;
+      }
+
+      .primary-button {
+        padding: 14px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .primary-button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        margin-bottom: 24px;
+      }
+
+      .collection {
+        padding: 100px 0;
+      }
+
+      .collection-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 28px;
+      }
+
+      .product-card {
+        background: var(--matte);
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        box-shadow: var(--glow);
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .product-image {
+        height: 200px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image::after {
+        content: "";
+        position: absolute;
+        inset: 40% 15% 35% 15%;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .product-title {
+        font-size: 18px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .price {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .card-button {
+        padding: 12px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .card-button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .detail {
+        padding: 100px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .detail-image {
+        height: 360px;
+        border-radius: 30px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+        position: relative;
+        box-shadow: var(--glow);
+      }
+
+      .detail-image::after {
+        content: "";
+        position: absolute;
+        inset: 38% 12% 32% 12%;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .detail-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 32px;
+        margin-bottom: 16px;
+      }
+
+      .detail-info p {
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .color-options {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .color-swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+      }
+
+      .footer {
+        padding: 60px 0;
+        text-align: center;
+      }
+
+      .socials {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--muted);
+      }
+
+      .copyright {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .red-lens .lens,
+      .red-lens .product-image::after,
+      .red-lens .detail-image::after {
+        border-color: rgba(138, 31, 47, 0.6);
+        box-shadow: inset 0 0 20px rgba(138, 31, 47, 0.4);
+      }
+
+      .yellow-lens .lens,
+      .yellow-lens .product-image::after {
+        border-color: rgba(179, 136, 42, 0.6);
+        box-shadow: inset 0 0 20px rgba(179, 136, 42, 0.35);
+      }
+
+      .green-lens .lens,
+      .green-lens .product-image::after {
+        border-color: rgba(31, 107, 76, 0.6);
+        box-shadow: inset 0 0 20px rgba(31, 107, 76, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div class="container nav-inner">
+        <div class="logo">Osan</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#collection">Collection</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="cta" href="#collection">Shop Now</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="container">
+        <h1>Osan x Totally Spies</h1>
+        <p>Limited Edition Eyewear Collection</p>
+        <div class="spy-row">
+          <div class="spy-card red-lens">
+            <div class="portrait">
+              <div class="sunglasses">
+                <div class="lens"></div>
+                <div class="lens"></div>
+                <div class="bridge"></div>
+              </div>
+            </div>
+            <span class="spy-label">Red Agent</span>
+          </div>
+          <div class="spy-card yellow-lens">
+            <div class="portrait">
+              <div class="sunglasses">
+                <div class="lens"></div>
+                <div class="lens"></div>
+                <div class="bridge"></div>
+              </div>
+            </div>
+            <span class="spy-label">Yellow Agent</span>
+          </div>
+          <div class="spy-card green-lens">
+            <div class="portrait">
+              <div class="sunglasses">
+                <div class="lens"></div>
+                <div class="lens"></div>
+                <div class="bridge"></div>
+              </div>
+            </div>
+            <span class="spy-label">Green Agent</span>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <a class="primary-button" href="#collection">Explore the Collection</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="collection" id="collection">
+      <div class="container">
+        <h2 class="section-title">Signature Collection</h2>
+        <div class="collection-grid">
+          <article class="product-card red-lens">
+            <div class="product-image"></div>
+            <div>
+              <div class="product-title">Red Model (Clover)</div>
+              <div class="price">375 SAR</div>
+            </div>
+            <a class="card-button" href="#product">Add to Cart</a>
+          </article>
+          <article class="product-card yellow-lens">
+            <div class="product-image"></div>
+            <div>
+              <div class="product-title">Yellow Model (Alex)</div>
+              <div class="price">375 SAR</div>
+            </div>
+            <a class="card-button" href="#product">Add to Cart</a>
+          </article>
+          <article class="product-card green-lens">
+            <div class="product-image"></div>
+            <div>
+              <div class="product-title">Green Model (Sam)</div>
+              <div class="price">375 SAR</div>
+            </div>
+            <a class="card-button" href="#product">Add to Cart</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="product">
+      <div class="container detail-grid">
+        <div class="detail-image"></div>
+        <div class="detail-info">
+          <h3>Osan Signature Frame</h3>
+          <p>
+            Precision-crafted acetate with premium lenses. Designed for the Osan x
+            Totally Spies Limited Edition collection.
+          </p>
+          <div class="color-options">
+            <div class="color-swatch" style="background: var(--red);"></div>
+            <div class="color-swatch" style="background: var(--yellow);"></div>
+            <div class="color-swatch" style="background: var(--green);"></div>
+          </div>
+          <a class="primary-button" href="#contact">Add to Cart</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Pinterest</a>
+          <a href="#">LinkedIn</a>
+        </div>
+        <div class="copyright">© Osan 2026</div>
+      </div>
+    </footer>
+
+    <script>
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+    </script>
+  </body>
+</html>
