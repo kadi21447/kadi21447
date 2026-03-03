@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Osan — Osan x Totally Spies Limited Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <nav class="navbar" id="navbar">
+        <div class="logo">Osan</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#collection">Collection</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="cta">Shop Now</button>
+      </nav>
+      <div class="hero-content">
+        <p class="eyebrow">Osan</p>
+        <h1>Osan x Totally Spies</h1>
+        <p class="subheading">Limited Edition Eyewear Collection</p>
+        <div class="spy-row">
+          <div class="spy-card">
+            <div class="spy-face red">
+              <div class="spy-glasses red"></div>
+            </div>
+            <span class="spy-name">Clover</span>
+          </div>
+          <div class="spy-card">
+            <div class="spy-face yellow">
+              <div class="spy-glasses yellow"></div>
+            </div>
+            <span class="spy-name">Alex</span>
+          </div>
+          <div class="spy-card">
+            <div class="spy-face green">
+              <div class="spy-glasses green"></div>
+            </div>
+            <span class="spy-name">Sam</span>
+          </div>
+        </div>
+        <button class="outline">Explore the Collection</button>
+      </div>
+    </header>
+
+    <section class="collection" id="collection">
+      <div class="section-header">
+        <p class="eyebrow">Collection</p>
+        <h2>Limited Edition Frames</h2>
+        <p class="subheading">Crafted for precision, designed for intrigue.</p>
+      </div>
+      <div class="card-grid">
+        <article class="product-card">
+          <div class="product-image red"></div>
+          <h3>Red Model (Clover)</h3>
+          <p class="price">375 SAR</p>
+          <button>Add to Cart</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image yellow"></div>
+          <h3>Yellow Model (Alex)</h3>
+          <p class="price">375 SAR</p>
+          <button>Add to Cart</button>
+        </article>
+        <article class="product-card">
+          <div class="product-image green"></div>
+          <h3>Green Model (Sam)</h3>
+          <p class="price">375 SAR</p>
+          <button>Add to Cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="product-detail" id="about">
+      <div class="detail-image"></div>
+      <div class="detail-info">
+        <p class="eyebrow">Product Detail</p>
+        <h2>Osan Limited Edition Frame</h2>
+        <p class="detail-copy">
+          Sculpted in matte black with precision-cut lenses, this silhouette balances
+          discreet luxury and tactical elegance.
+        </p>
+        <div class="color-select">
+          <span>Color</span>
+          <div class="swatches">
+            <button class="swatch red" aria-label="Red"></button>
+            <button class="swatch yellow" aria-label="Yellow"></button>
+            <button class="swatch green" aria-label="Green"></button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <span class="price">375 SAR</span>
+          <button class="cta">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <h2>Private Appointment</h2>
+        <p>Experience the collection in a private luxury fitting.</p>
+        <button class="outline">Request Access</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Pinterest">PT</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+      <p>© Osan 2026</p>
+    </footer>
+
+    <script>
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('solid');
+        } else {
+          navbar.classList.remove('solid');
+        }
+      });
+    </script>
+  </body>
+</html>
